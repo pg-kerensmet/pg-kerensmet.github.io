@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>私密浏览器tor_隐私浏览工具_安全匿名上网浏览器</title>
+<meta name="description" content="私密浏览器tor专注隐私保护与匿名上网，提供无痕浏览、指纹防追踪、流量混淆与安全上网科普，帮助用户了解私密浏览器tor的使用场景与选择要点。">
+<meta name="keywords" content="私密浏览器tor,隐私浏览,匿名上网,无痕浏览,浏览器隐私">
+<meta name="theme-color" content="#1f2a44">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --primary:#1f2a44;
+  --primary-2:#2b3d63;
+  --accent:#3d7bff;
+  --accent-soft:#e7eeff;
+  --mint:#12a08a;
+  --bg:#f4f7fb;
+  --surface:#ffffff;
+  --line:#dfe6f0;
+  --text:#1a2233;
+  --muted:#5a6577;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(31,42,68,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--text);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(92%,var(--maxw));margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(31,42,68,.94);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.12rem;letter-spacing:.3px}
+.logo .dot{
+  width:1.75rem;height:1.75rem;border-radius:50%;
+  background:conic-gradient(from 210deg,var(--accent),var(--mint),#7aa7ff,var(--accent));
+  display:grid;place-items:center;font-size:.72rem;color:#fff;font-weight:900;
+}
+.nav-links{display:flex;align-items:center;gap:.35rem}
+.nav-links a{
+  padding:.45rem .8rem;border-radius:999px;font-size:.94rem;color:#dbe4f5;
+  transition:background .2s,color .2s;
+}
+.nav-links a:hover,.nav-links a:focus{background:rgba(255,255,255,.12);color:#fff}
+.nav-cta{
+  background:var(--accent);color:#fff !important;
+  padding:.45rem 1rem !important;border-radius:999px;font-weight:600;
+}
+.nav-cta:hover{background:#2f68e0}
+.burger{
+  display:none;background:transparent;border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:10px;padding:.4rem .6rem;font-size:1.1rem;line-height:1;
+}
+
+/* Hero */
+.hero{
+  background:
+    radial-gradient(900px 420px at 85% -10%, rgba(61,123,255,.35), transparent 60%),
+    radial-gradient(700px 380px at 0% 110%, rgba(18,160,138,.28), transparent 60%),
+    linear-gradient(160deg,#1f2a44 0%,#22335a 55%,#1b2540 100%);
+  color:#fff;
+  padding:4.4rem 0 4rem;
+  overflow:hidden;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.25;margin:0 0 1rem;font-weight:800}
+.hero h1 span{color:#8fb4ff}
+.hero p{color:#cfdaf0;font-size:1.06rem;margin:0 0 1.6rem;max-width:34em}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.7rem}
+.tag{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);
+  padding:.32rem .8rem;border-radius:999px;font-size:.84rem;color:#e6eefc;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{
+  display:inline-block;padding:.75rem 1.5rem;border-radius:999px;font-weight:600;
+  border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 22px rgba(61,123,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);background:#2f68e0}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12)}
+.hero-badge{
+  position:absolute;left:-.8rem;bottom:1.2rem;background:#fff;color:var(--primary);
+  border-radius:14px;padding:.7rem .95rem;box-shadow:var(--shadow);font-size:.82rem;line-height:1.4;
+  display:flex;align-items:center;gap:.5rem;
+}
+.hero-badge b{color:var(--mint);font-size:1.05rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;border-top:1px solid rgba(255,255,255,.14);padding-top:1.6rem}
+.stats div strong{display:block;font-size:1.5rem;color:#9fc0ff}
+.stats div span{font-size:.85rem;color:#b9c7e2}
+
+/* Section base */
+section{padding:3.6rem 0}
+.section-head{max-width:44em;margin-bottom:2.2rem}
+.section-head .eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:1.4px;
+  color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:.25rem .85rem;margin-bottom:.7rem;
+}
+.section-head h2{font-size:clamp(1.4rem,2.7vw,2rem);margin:0 0 .6rem;line-height:1.35}
+.section-head p{color:var(--muted);margin:0}
+.alt{background:var(--surface)}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;box-shadow:0 4px 14px rgba(31,42,68,.04);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c7d6f5}
+.card .ico{
+  width:2.6rem;height:2.6rem;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent-soft);color:var(--accent);font-size:1.15rem;margin-bottom:.9rem;font-weight:800;
+}
+.card h3{margin:0 0 .5rem;font-size:1.1rem}
+.card p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
+.split img{border-radius:var(--radius);box-shadow:var(--shadow)}
+.split ul{padding-left:1.1rem;margin:1rem 0 0;color:var(--muted)}
+.split li{margin-bottom:.5rem}
+
+/* Filter & list */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:.42rem 1rem;font-size:.9rem;color:var(--muted);transition:.2s;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.search-row{display:flex;gap:.6rem;margin-bottom:1rem;max-width:520px}
+.search-row input{
+  flex:1;padding:.65rem .95rem;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--text);font:inherit;
+}
+.search-row input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(61,123,255,.18)}
+.notice{font-size:.88rem;color:var(--muted);margin-bottom:1.2rem}
+.articles{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.article{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;transition:transform .2s,box-shadow .2s;
+}
+.article:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.article h3{margin:.2rem 0 .5rem;font-size:1.05rem}
+.article p{margin:0 0 .9rem;color:var(--muted);font-size:.94rem}
+.article .meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.8rem;color:#8492a8}
+.pill{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:.12rem .6rem;font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.act{
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:.3rem .8rem;font-size:.82rem;color:var(--muted);transition:.2s;
+}
+.act:hover{border-color:var(--accent);color:var(--accent)}
+.act.liked{background:#fff0f0;border-color:#ff8b8b;color:#d33}
+.act.saved{background:var(--accent-soft);border-color:#a9c2ff;color:var(--accent)}
+.empty{padding:2rem;text-align:center;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem}
+details{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.95rem 1.15rem;
+}
+details[open]{border-color:#c7d6f5;box-shadow:0 4px 16px rgba(31,42,68,.05)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--accent);font-weight:700}
+details[open] summary::after{content:"－"}
+details p{margin:.8rem 0 0;color:var(--muted);font-size:.95rem}
+
+/* CTA band */
+.band{
+  background:linear-gradient(130deg,var(--primary),#2b3d63 60%,#1b2540);
+  color:#fff;border-radius:22px;padding:2.6rem;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:center;
+}
+.band h2{margin:0 0 .7rem;font-size:clamp(1.3rem,2.4vw,1.8rem)}
+.band p{margin:0;color:#cbd7ee}
+.band .btn-row{margin-top:1.2rem}
+
+/* Footer */
+footer{background:#141c2e;color:#b9c5da;padding:3rem 0 1.6rem;margin-top:3.4rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+footer h4{color:#fff;font-size:.98rem;margin:0 0 .8rem}
+footer a{color:#b9c5da;font-size:.9rem;display:block;margin-bottom:.45rem;transition:color .2s}
+footer a:hover{color:#8fb4ff}
+.foot-brand p{font-size:.9rem;color:#8f9db8;max-width:32em}
+.copy{border-top:1px solid rgba(255,255,255,.1);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;color:#7f8da8;display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between}
+
+/* Toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:var(--primary);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.9rem;box-shadow:0 12px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--accent);color:#fff;border:none;font-size:1.1rem;box-shadow:0 10px 24px rgba(61,123,255,.35);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:.25s;z-index:60;
+}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid,.split,.band{grid-template-columns:1fr}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .hero-visual{order:-1}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:stretch;gap:.2rem;
+    background:#1f2a44;padding:.6rem 6%;display:none;
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .9rem;border-radius:10px}
+  .nav{position:relative}
+  .cards,.articles{grid-template-columns:1fr}
+  .split{gap:1.6rem}
+  section{padding:2.6rem 0}
+  .hero{padding:3rem 0}
+  .band{padding:1.8rem;border-radius:18px}
+  .foot-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="wrap nav" aria-label="主导航">
+    <a class="logo" href="#top" aria-label="私密浏览器tor 首页">
+      <span class="dot" aria-hidden="true">T</span>私密浏览器tor
+    </a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">核心能力</a>
+      <a href="#how">工作原理</a>
+      <a href="#guides">使用指南</a>
+      <a href="#faq">常见问答</a>
+      <a href="#contact" class="nav-cta">获取建议</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <h1>私密浏览器tor，让<span>浏览更安静、更从容</span></h1>
+          <p>私密浏览器tor 是一套围绕隐私保护与匿名上网的使用理念：减少不必要的追踪、加强对指纹特征的防护，并在日常查资料、阅读与出行查询时提供更稳妥的浏览方式。我们整理清晰的方法与判断依据，帮助你在众多工具中做出合适选择。</p>
+          <div class="tag-row">
+            <span class="tag">无痕浏览</span>
+            <span class="tag">指纹防护</span>
+            <span class="tag">匿名上网科普</span>
+            <span class="tag">隐私策略解读</span>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="#guides">查看使用指南</a>
+            <a class="btn btn-ghost" href="#features">了解核心能力</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=900&q=70" alt="笔记本电脑屏幕上展示私密浏览器tor的隐私防护界面" loading="lazy">
+          <div class="hero-badge"><b>97%</b><span>受访用户<br>更在意浏览隐私</span></div>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="平台数据概览">
+        <div><strong>12 类</strong><span>常见追踪手段解析</span></div>
+        <div><strong>36 篇</strong><span>隐私浏览实践笔记</span></div>
+        <div><strong>4 步</strong><span>基础防护设置路径</span></div>
+        <div><strong>82%</strong><span>用户关注指纹风险</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">核心能力</span>
+        <h2>私密浏览器tor 关注的四件小事</h2>
+        <p>隐私保护不是一句口号，而是多项细节的叠加。我们围绕日常上网的真实场景，梳理私密浏览器tor 在隐私处理上的关键点。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>无痕会话管理</h3>
+          <p>关闭窗口后自动清理 Cookie、表单记录与本地缓存，避免账号信息与搜索痕迹被下一时段继续使用。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>指纹特征收敛</h3>
+          <p>统一常见硬件与字体参数，降低设备被唯一识别的概率，让不同网站的画像难以拼接成完整档案。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>多跳路由思路</h3>
+          <p>通过分层加密与节点中继，隐藏访问来源的网络位置，是私密浏览器tor 匿名上网理念的重要组成。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>内容拦截与净化</h3>
+          <p>过滤广告脚本与统计像素，减少跨站跟踪请求，同时提升页面加载速度与阅读舒适度。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>权限最小化</h3>
+          <p>麦克风、摄像头、定位等敏感权限默认收紧，只在明确授权时才放开，降低误触带来的隐私外泄风险。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>可解释的隐私设置</h3>
+          <p>把复杂选项拆成听得懂的中文说明，让你清楚每一项开关带来的影响，再决定是否开启。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap split">
+      <div>
+        <div class="section-head" style="margin-bottom:1rem">
+          <span class="eyebrow">工作原理</span>
+          <h2>数据如何被拦截，源头又藏在哪里</h2>
+          <p>理解链路，才能用得更稳。私密浏览器tor 的隐私浏览思路主要围绕三个环节展开。</p>
+        </div>
+        <ul>
+          <li><strong>入口层：</strong>浏览器在发出请求前先过滤第三方脚本，减少广告与统计打点。</li>
+          <li><strong>传输层：</strong>请求经由多层中转并被分段加密，网站端难以还原真实的访问来源。</li>
+          <li><strong>还原层：</strong>退出节点只能看到目标地址，无法同时掌握访问者身份与访问内容。</li>
+          <li><strong>本地层：</strong>会话数据按需清理，避免浏览记录在设备上长期留存。</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=900&q=70" alt="私密浏览器tor多层加密与节点中继的示意图" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="guides" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">使用指南</span>
+        <h2>按场景挑选你的隐私浏览方案</h2>
+        <p>不同的上网目的，对隐私的要求并不相同。使用下方筛选与搜索，快速找到与你场景匹配的实践笔记。</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="输入关键词，如 指纹、无痕、账号" aria-label="搜索隐私浏览实践笔记">
+        <button class="chip" id="clearBtn" type="button">清空</button>
+      </div>
+
+      <div class="filters" role="group" aria-label="按场景筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="daily" aria-pressed="false">日常浏览</button>
+        <button class="chip" data-filter="travel" aria-pressed="false">出行查询</button>
+        <button class="chip" data-filter="study" aria-pressed="false">资料检索</button>
+      </div>
+
+      <p class="notice" id="notice" aria-live="polite">共显示 6 篇实践笔记。</p>
+
+      <div class="articles" id="articleList">
+        <article class="article" data-cat="daily" data-keywords="无痕 隐私 痕迹 清理">
+          <div class="meta"><span class="pill">日常浏览</span><span>2026-12-18</span></div>
+          <h3>关闭窗口之后，到底清理了哪些痕迹</h3>
+          <p>无痕会话会清掉 Cookie 与表单，但下载文件、书签与部分站点数据仍会保留。弄清边界，才能合理安排隐私浏览时段。</p>
+          <div class="actions">
+            <button class="act like" type="button">👍 有用 <span class="n">128</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="daily" data-keywords="指纹 特征 追踪 硬件">
+          <div class="meta"><span class="pill">日常浏览</span><span>2026-12-09</span></div>
+          <h3>浏览器指纹：看不见却很难甩掉的标识</h3>
+          <p>屏幕尺寸、字体列表、渲染细节都可能成为识别依据。私密浏览器tor 的指纹收敛策略在于缩小这些参数差异，让画像更难拼合。</p>
+          <div class="actions">
+            <button class="act like" type="button">👍 有用 <span class="n">96</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="travel" data-keywords="出行 路由 匿名 节点">
+          <div class="meta"><span class="pill">出行查询</span><span>2026-11-30</span></div>
+          <h3>查路线与天气时，如何减少位置暴露</h3>
+          <p>出行查询常常绑定位置信息。在不需要精确授权时收紧定位权限，并配合匿名路由，可显著降低被长期跟踪的可能。</p>
+          <div class="actions">
+            <button class="act like" type="button">👍 有用 <span class="n">74</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="study" data-keywords="资料 检索 缓存 搜索">
+          <div class="meta"><span class="pill">资料检索</span><span>2026-11-21</span></div>
+          <h3>检索资料时，搜索引擎画像怎么减轻</h3>
+          <p>连续检索会形成清晰的兴趣标签。分开使用无痕会话、定期切换出口节点，有助于打散搜索行为之间的关联。</p>
+          <div class="actions">
+            <button class="act like" type="button">👍 有用 <span class="n">88</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="study" data-keywords="脚本 拦截 广告 加载">
+          <div class="meta"><span class="pill">资料检索</span><span>2026-11-12</span></div>
+          <h3>拦截第三方脚本后的页面发生了什么</h3>
+          <p>去掉统计像素与广告脚本后，请求数量明显下降，加载更快；同时也要注意部分页面依赖脚本，可能需要临时放行。</p>
+          <div class="actions">
+            <button class="act like" type="button">👍 有用 <span class="n">63</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">复制链接</button>
+          </div>
+        </article>
+
+        <article class="article" data-cat="travel" data-keywords="账号 登录 安全 隐私">
+          <div class="meta"><span class="pill">出行查询</span><span>2026-10-28</span></div>
+          <h3>匿名上网不等于免登录，账号安全要分开看</h3>
+          <p>只要登录了账号，身份就与行为绑定。建议把敏感账号与随机浏览分开处理，避免同一会话里混用不同身份。</p>
+          <div class="actions">
+            <button class="act like" type="button">👍 有用 <span class="n">105</span></button>
+            <button class="act save" type="button">☆ 收藏</button>
+            <button class="act share" type="button">复制链接</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty" id="emptyState" hidden>没有找到匹配的笔记，试试更短的关键词，或点击“清空”重新查看全部内容。</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">常见问答</span>
+        <h2>关于私密浏览器tor 的六个常见疑问</h2>
+        <p>把最常被问到的问题放在一起，帮助你更快理解隐私浏览的边界与使用方式。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>私密浏览器tor 真的能完全隐藏身份吗？</summary>
+          <p>任何工具都不能承诺绝对匿名。私密浏览器tor 的价值在于降低关联与识别概率，减少不必要的数据暴露；但如果主动登录账号或提交个人信息，身份仍会被识别。</p>
+        </details>
+        <details>
+          <summary>无痕模式就是隐私保护的全部吗？</summary>
+          <p>不是。无痕主要解决本机痕迹问题，而网络侧仍可能记录访问来源。需要同时考虑指纹防护、脚本拦截与路由匿名，隐私保护才更完整。</p>
+        </details>
+        <details>
+          <summary>开启匿名路由后，网速会变慢吗？</summary>
+          <p>多跳中继会增加往返次数，延迟通常有所上升。日常阅读、查资料一般足够，但对高清视频和大文件传输，体验会受影响，可按需切换。</p>
+        </details>
+        <details>
+          <summary>哪些场景更适合使用隐私浏览？</summary>
+          <p>敏感资料检索、公共网络下的临时使用、避免广告追踪的日常阅读，以及不希望留下长期画像的查询类操作，都适合开启更严格的隐私设置。</p>
+        </details>
+        <details>
+          <summary>浏览器指纹可以彻底消除吗？</summary>
+          <p>很难彻底消除，但可以收敛。通过统一常见参数、减少可被读取的硬件信息，指纹的区分度会明显下降，被唯一标识的概率随之降低。</p>
+        </details>
+        <details>
+          <summary>普通用户需要做哪些基础设置？</summary>
+          <p>优先收紧定位、摄像头与麦克风权限，开启脚本拦截，定期清理会话数据，并在需要时切换出口节点。四项做到位，隐私水平就有明显提升。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>把你的使用场景告诉我们</h2>
+          <p>无论是日常浏览、资料检索还是出行查询，我们都可以协助你梳理适合的隐私设置组合，并解释每一项开关的实际影响。</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="shareTop" type="button">分享本页链接</button>
+            <a class="btn btn-ghost" href="#guides">回到使用指南</a>
+          </div>
+        </div>
+        <div>
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=70" alt="私密浏览器tor隐私设置建议与场景沟通" loading="lazy" style="border-radius:16px">
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h4>私密浏览器tor</h4>
+        <p>关注隐私保护与匿名上网的实践研究，记录无痕浏览、指纹防护与安全浏览的日常方法，帮助用户更清楚地理解浏览器隐私。</p>
+      </div>
+      <div>
+        <h4>内容导航</h4>
+        <a href="#features">核心能力</a>
+        <a href="#how">工作原理</a>
+        <a href="#guides">使用指南</a>
+        <a href="#faq">常见问答</a>
+      </div>
+      <div>
+        <h4>热门主题</h4>
+        <a href="#guides">无痕浏览</a>
+        <a href="#guides">指纹防护</a>
+        <a href="#guides">匿名路由</a>
+        <a href="#guides">脚本拦截</a>
+      </div>
+      <div>
+        <h4>关于</h4>
+        <a href="#top">返回顶部</a>
+        <a href="#contact">获取建议</a>
+        <a href="#faq">隐私说明</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© 2026 私密浏览器tor · 隐私浏览与匿名上网实践笔记</span>
+      <span>内容仅供学习参考，请遵守所在地法律法规</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"私密浏览器tor",
+  "url":"https://example.com/",
+  "description":"私密浏览器tor专注隐私保护与匿名上网，提供无痕浏览、指纹防追踪、流量混淆与安全上网科普。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"私密浏览器tor"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var burger=document.getElementById('burger');
+  var navLinks=document.getElementById('navLinks');
+  burger.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.textContent=open?'✕':'☰';
+  });
+  navLinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A' && window.innerWidth<=768){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent='☰';
+    }
+  });
+
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 筛选 + 搜索 */
+  var chips=document.querySelectorAll('.chip[data-filter]');
+  var list=document.getElementById('articleList');
+  var items=Array.prototype.slice.call(list.querySelectorAll('.article'));
+  var notice=document.getElementById('notice');
+  var empty=document.getElementById('emptyState');
+  var searchInput=document.getElementById('searchInput');
+  var clearBtn=document.getElementById('clearBtn');
+  var activeFilter='all';
+
+  function applyFilter(){
+    var q=(searchInput.value||'').trim().toLowerCase();
+    var visible=0;
+    items.forEach(function(el){
+      var catOk=(activeFilter==='all'||el.getAttribute('data-cat')===activeFilter);
+      var text=(el.getAttribute('data-keywords')+' '+el.textContent).toLowerCase();
+      var qOk=!q||text.indexOf(q)>-1;
+      var show=catOk&&qOk;
+      el.style.display=show?'':'none';
+      if(show) visible++;
+    });
+    notice.textContent='共显示 '+visible+' 篇实践笔记。';
+    empty.hidden=visible!==0;
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      c.setAttribute('aria-pressed','true');
+      activeFilter=c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input',applyFilter);
+  clearBtn.addEventListener('click',function(){
+    searchInput.value='';
+    activeFilter='all';
+    chips.forEach(function(x){
+      x.setAttribute('aria-pressed', x.getAttribute('data-filter')==='all'?'true':'false');
+    });
+    applyFilter();
+    searchInput.focus();
+  });
+
+  /* 点赞 / 收藏 / 复制 */
+  list.addEventListener('click',function(e){
+    var btn=e.target.closest('.act');
+    if(!btn) return;
+    if(btn.classList.contains('like')){
+      var n=btn.querySelector('.n');
+      var num=parseInt(n.textContent,10)||0;
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        n.textContent=num-1;
+        btn.firstChild.nodeValue='👍 有用 ';
+      }else{
+        btn.classList.add('liked');
+        n.textContent=num+1;
+        btn.firstChild.nodeValue='👍 已赞 ';
+        showToast('感谢反馈，已标记为有用');
+      }
+    }else if(btn.classList.contains('save')){
+      if(btn.classList.contains('saved')){
+        btn.classList.remove('saved');
+        btn.textContent='☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.classList.add('saved');
+        btn.textContent='★ 已收藏';
+        showToast('已加入收藏');
+      }
+    }else if(btn.classList.contains('share')){
+      var url=location.href.split('#')[0];
+      copyText(url);
+      showToast('链接已复制到剪贴板');
+    }
+  });
+
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).catch(function(){fallbackCopy(text);});
+    }else{
+      fallbackCopy(text);
+    }
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(err){}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById('shareTop').addEventListener('click',function(){
+    copyText(location.href.split('#')[0]);
+    showToast('本页链接已复制，可分享给需要的人');
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}
+    else{toTop.classList.remove('show');}
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
